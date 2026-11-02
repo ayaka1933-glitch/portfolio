@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>最後の午餐ルーレット | 目黒</title>
+<meta name="description" content="目黒ランチを運命に委ねる、最後の午餐ルーレット。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a1418">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%BD%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="page">
+  <header class="title-block">
+    <p class="eyebrow">ULTIMA PRANDIUM · MEGURO</p>
+    <h1>最後の<span class="accent">午餐</span>ルーレット</h1>
+    <p class="lede">汝らのうち一軒、今日ここで食べられん。</p>
+  </header>
+
+  <section class="stage" aria-label="ルーレット">
+    <div class="halo" aria-hidden="true"></div>
+    <div class="pointer" aria-hidden="true"></div>
+    <svg class="wheel" id="wheel" viewBox="-110 -110 220 220" role="img" aria-label="店名が並んだルーレット"></svg>
+    <button class="spin" id="spinBtn" type="button">
+      <span class="spin-main">運命に委ねる</span>
+      <span class="spin-sub">SPIN</span>
+    </button>
+  </section>
+
+  <section class="verdict" id="verdict" aria-live="polite" hidden>
+    <p class="verdict-label">本日の最後の午餐は──</p>
+    <p class="verdict-name" id="verdictName"></p>
+    <div class="verdict-actions">
+      <a class="btn gold" id="mapLink" href="#" target="_blank" rel="noopener">地図で見る</a>
+      <button class="btn ghost" id="againBtn" type="button">もう一度だけ…</button>
+    </div>
+  </section>
+
+  <section class="table" aria-labelledby="tableTitle">
+    <div class="table-head">
+      <h2 id="tableTitle">食卓に並ぶ店</h2>
+      <span class="count" id="count"></span>
+    </div>
+    <ul class="shop-list" id="shopList"></ul>
+    <form class="add-form" id="addForm" autocomplete="off">
+      <input id="addInput" type="text" maxlength="24" placeholder="店を食卓に加える" aria-label="追加する店名">
+      <button class="btn gold small" type="submit">加える</button>
+    </form>
+    <div class="table-foot">
+      <label class="toggle">
+        <input type="checkbox" id="noRepeat">
+        <span>前回と同じ店は出さない</span>
+      </label>
+      <button class="link" id="resetBtn" type="button">最初の4軒に戻す</button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p id="lastPick"></p>
+    <p class="sig">Ayaka Osumi<span class="accent">.</span></p>
+  </footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
