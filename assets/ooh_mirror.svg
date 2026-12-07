@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#262a35"/>
+      <stop offset="1" stop-color="#1b1e27"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3e4b"/>
+      <stop offset="1" stop-color="#22252e"/>
+    </linearGradient>
+    <linearGradient id="poster" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbefe4"/>
+      <stop offset="1" stop-color="#e6ecf8"/>
+    </linearGradient>
+    <linearGradient id="mirror" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dde5ee"/>
+      <stop offset="0.6" stop-color="#aebbcb"/>
+      <stop offset="1" stop-color="#8e9caf"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e0ac4a"/>
+      <stop offset="1" stop-color="#b9862f"/>
+    </linearGradient>
+    <linearGradient id="coatBack" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a8792a"/>
+      <stop offset="0.45" stop-color="#d29d3e"/>
+      <stop offset="1" stop-color="#9a6f26"/>
+    </linearGradient>
+    <linearGradient id="hairBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a342a"/>
+      <stop offset="1" stop-color="#2c1f19"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff4e0" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#fff4e0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floorGlow" cx="0.5" cy="0" r="0.6">
+      <stop offset="0" stop-color="#fff1da" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#fff1da" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="blur2"><feGaussianBlur stdDeviation="1.6"/></filter>
+    <clipPath id="mirrorClip">
+      <path d="M610,610 V390 A190,190 0 0 1 990,390 V610 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- wall -->
+  <rect width="1600" height="1000" fill="url(#wall)"/>
+  <g stroke="#ffffff" stroke-opacity="0.035" stroke-width="2">
+    <path d="M0,150 H1600 M0,300 H1600 M0,450 H1600 M0,600 H1600 M0,750 H1600"/>
+    <path d="M200,0 V790 M400,0 V790 M600,0 V790 M800,0 V790 M1000,0 V790 M1200,0 V790 M1400,0 V790"/>
+  </g>
+
+  <!-- ceiling light strip -->
+  <rect x="0" y="0" width="1600" height="38" fill="#14161d"/>
+  <rect x="120" y="30" width="420" height="10" rx="5" fill="#f6f1e6" opacity="0.8"/>
+  <rect x="1060" y="30" width="420" height="10" rx="5" fill="#f6f1e6" opacity="0.8"/>
+
+  <!-- side posters (dimmer) -->
+  <rect x="-120" y="190" width="400" height="470" rx="10" fill="#3a3f4d"/>
+  <rect x="-108" y="202" width="376" height="446" rx="4" fill="#5c6a8a" opacity="0.7"/>
+  <circle cx="110" cy="360" r="70" fill="#8fa2c9" opacity="0.6"/>
+  <rect x="1320" y="190" width="400" height="470" rx="10" fill="#3a3f4d"/>
+  <rect x="1332" y="202" width="376" height="446" rx="4" fill="#8a5c66" opacity="0.6"/>
+  <rect x="1380" y="520" width="200" height="22" rx="4" fill="#d9b1b8" opacity="0.6"/>
+
+  <!-- floor -->
+  <rect x="0" y="790" width="1600" height="210" fill="url(#floor)"/>
+  <rect x="0" y="788" width="1600" height="6" fill="#4b5060"/>
+  <ellipse cx="800" cy="800" rx="520" ry="160" fill="url(#floorGlow)"/>
+
+  <!-- board glow -->
+  <ellipse cx="800" cy="420" rx="560" ry="420" fill="url(#glow)"/>
+
+  <!-- OOH board -->
+  <rect x="410" y="110" width="780" height="620" rx="14" fill="#c4c8d0"/>
+  <rect x="418" y="118" width="764" height="604" rx="10" fill="#9da2ad"/>
+  <rect x="430" y="130" width="740" height="580" rx="4" fill="url(#poster)"/>
+  <!-- legs of board -->
+  <rect x="470" y="730" width="22" height="64" fill="#8c919c"/>
+  <rect x="1108" y="730" width="22" height="64" fill="#8c919c"/>
+
+  <!-- poster copy -->
+  <text x="800" y="172" text-anchor="middle" font-family="IPAPGothic, IPAGothic, sans-serif" font-size="24" letter-spacing="8" fill="#7a6a62">今日いちばん、見てほしい人。</text>
+
+  <!-- mirror frame -->
+  <path d="M598,622 V390 A202,202 0 0 1 1002,390 V622 Z" fill="#d8c08a"/>
+  <path d="M604,616 V390 A196,196 0 0 1 996,390 V616 Z" fill="#b89a5e"/>
+
+  <!-- mirror content -->
+  <g clip-path="url(#mirrorClip)">
+    <rect x="600" y="180" width="400" height="440" fill="url(#mirror)"/>
+    <!-- reflected station behind viewer -->
+    <rect x="600" y="196" width="400" height="10" fill="#ffffff" opacity="0.5"/>
+    <rect x="600" y="520" width="400" height="100" fill="#7d8798" opacity="0.5"/>
+    <rect x="860" y="300" width="120" height="160" rx="4" fill="#7f8ba3" opacity="0.45"/>
+    <rect x="620" y="300" width="70" height="160" rx="4" fill="#8f8ea3" opacity="0.4"/>
+
+    <!-- reflection of the person (facing us) -->
+    <g transform="translate(700,440)">
+      <!-- coat -->
+      <path d="M-95,190 C-92,120 -70,92 -20,80 L20,80 C70,92 92,120 95,190 Z" fill="url(#coat)"/>
+      <path d="M-20,80 L0,128 L20,80 Z" fill="#f3efe6"/>
+      <path d="M-20,80 L-8,140 L-34,96 Z M20,80 L8,140 L34,96 Z" fill="#c99236"/>
+      <!-- bag strap -->
+      <path d="M34,90 C10,130 -30,165 -70,195" stroke="#3b3029" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <!-- neck -->
+      <rect x="-13" y="50" width="26" height="34" rx="8" fill="#e9b996"/>
+      <!-- hair back -->
+      <path d="M-58,10 C-64,-58 -30,-82 0,-82 C30,-82 64,-58 58,10 C58,40 52,62 40,66 L-40,66 C-52,62 -58,40 -58,10 Z" fill="#3a2920"/>
+      <!-- face -->
+      <ellipse cx="0" cy="2" rx="42" ry="50" fill="#f2c9a7"/>
+      <!-- bangs -->
+      <path d="M-46,-6 C-50,-60 -16,-72 6,-70 C36,-68 54,-44 48,-6 C40,-26 26,-36 10,-38 C0,-24 -22,-18 -46,-6 Z" fill="#3a2920"/>
+      <!-- eyes -->
+      <ellipse cx="-16" cy="8" rx="4.5" ry="6" fill="#2a1d18"/>
+      <ellipse cx="16" cy="8" rx="4.5" ry="6" fill="#2a1d18"/>
+      <circle cx="-14.5" cy="6" r="1.5" fill="#fff"/>
+      <circle cx="17.5" cy="6" r="1.5" fill="#fff"/>
+      <!-- brows -->
+      <path d="M-24,-6 Q-16,-11 -8,-7 M8,-7 Q16,-11 24,-6" stroke="#3a2920" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <!-- blush -->
+      <ellipse cx="-26" cy="24" rx="8" ry="4.5" fill="#ee9c8c" opacity="0.55"/>
+      <ellipse cx="26" cy="24" rx="8" ry="4.5" fill="#ee9c8c" opacity="0.55"/>
+      <!-- mouth -->
+      <path d="M-8,30 Q0,36 8,30" stroke="#a8544a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- mirror shine -->
+    <path d="M640,180 L700,180 L600,330 L600,240 Z" fill="#ffffff" opacity="0.28"/>
+    <path d="M730,180 L752,180 L630,370 L620,350 Z" fill="#ffffff" opacity="0.2"/>
+    <path d="M990,430 L1000,430 L900,620 L880,620 Z" fill="#ffffff" opacity="0.15"/>
+  </g>
+
+  <!-- poster main copy -->
+  <text x="1092" y="205" font-family="IPAGothic, sans-serif" font-size="40" font-weight="bold" letter-spacing="4" fill="#3d302b" style="writing-mode: vertical-rl">主役は、あなたです。</text>
+  <text x="1150" y="700" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="15" letter-spacing="3" fill="#9b8c84">hello, you.</text>
+
+  <!-- floor reflection of the board -->
+  <rect x="430" y="800" width="740" height="90" fill="#fff4e0" opacity="0.06" filter="url(#blur8)"/>
+
+  <!-- ===== Viewer (back view, foreground) ===== -->
+  <!-- shadow -->
+  <ellipse cx="560" cy="985" rx="190" ry="22" fill="#000" opacity="0.35"/>
+  <g>
+    <!-- coat body -->
+    <path d="M400,1000 C392,860 398,720 432,672 C458,640 500,628 560,626 C620,628 662,640 688,672 C722,720 728,860 720,1000 Z" fill="url(#coatBack)"/>
+    <!-- center back seam & vent -->
+    <path d="M560,690 V1000" stroke="#8f6522" stroke-width="2.5" opacity="0.6"/>
+    <!-- arms -->
+    <path d="M432,672 C404,700 386,790 388,900 C390,930 412,936 420,910 C426,830 436,760 452,720 Z" fill="#c08a32"/>
+    <path d="M688,672 C716,700 734,790 732,900 C730,930 708,936 700,910 C694,830 684,760 668,720 Z" fill="#b5822e"/>
+    <!-- bag strap -->
+    <path d="M650,640 C620,720 560,800 470,880" stroke="#3b3029" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <!-- collar -->
+    <path d="M500,632 C520,610 600,610 620,632 C600,650 520,650 500,632 Z" fill="#a9792b"/>
+    <!-- neck -->
+    <rect x="538" y="596" width="44" height="38" rx="12" fill="#e2ae8b"/>
+    <!-- ears -->
+    <ellipse cx="499" cy="556" rx="9" ry="14" fill="#efc09e"/>
+    <ellipse cx="621" cy="556" rx="9" ry="14" fill="#efc09e"/>
+    <!-- hair (back of head, bob) -->
+    <path d="M492,540 C486,470 520,442 560,442 C600,442 634,470 628,540 C630,580 624,606 608,614 C590,620 530,620 512,614 C496,606 490,580 492,540 Z" fill="url(#hairBack)"/>
+    <!-- hair highlights -->
+    <path d="M520,470 C540,456 560,454 580,458" stroke="#6b4c3c" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.7"/>
+    <path d="M520,520 C522,560 530,590 540,608 M600,520 C598,560 592,590 582,608" stroke="#1f1612" stroke-width="2" fill="none" opacity="0.5"/>
+  </g>
+
+  <!-- rim light from the board on the viewer -->
+  <path d="M492,540 C486,470 520,442 560,442 C600,442 634,470 628,540" stroke="#fff2d6" stroke-width="3" fill="none" opacity="0.35" filter="url(#blur2)"/>
+  <path d="M432,672 C458,640 500,628 560,626 C620,628 662,640 688,672" stroke="#fff2d6" stroke-width="3" fill="none" opacity="0.3" filter="url(#blur2)"/>
+</svg>
