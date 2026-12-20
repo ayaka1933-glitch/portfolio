@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PR Quest | PRを学ぶRPG</title>
+<meta name="description" content="案件をこなしてPRパワーを溜め、記者とのリレーションを広げていく、PRを学べるRPG風ゲーム。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d2350">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="PR Quest">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header" id="appHeader" hidden>
+  <button class="logo" type="button" data-go="home">📣 <span>PR Quest</span></button>
+  <div class="header-stats">
+    <span class="chip" title="交流アポ（記者と会える回数）">🎟️ <b id="hdAp">0</b></span>
+    <span class="chip" title="レベル">Lv.<b id="hdLv">1</b></span>
+  </div>
+</header>
+
+<main>
+  <!-- ============ TITLE ============ -->
+  <section class="view" id="view-title">
+    <div class="title-screen">
+      <p class="title-sub">― PRを学ぶRPG ―</p>
+      <h1 class="title-logo">PR<span>Quest</span></h1>
+      <div class="title-art" aria-hidden="true">📣</div>
+      <div class="win title-win">
+        <p>あなたは小さなPR会社「ソラノPR」に入社した新人。<br>案件をこなしてプレスリリースを書き、記者と信頼を築き、情報を世の中へ届けよう。</p>
+        <label class="field">
+          <span>あなたの名前</span>
+          <input type="text" id="nameInput" maxlength="10" placeholder="例：あやか" autocomplete="off">
+        </label>
+        <button class="btn btn-gold big" type="button" id="startBtn">▶ はじめる</button>
+      </div>
+      <p class="footnote">登場する会社・媒体・人物はすべて架空です。<br>データはこの端末のブラウザに保存されます。</p>
+    </div>
+  </section>
+
+  <!-- ============ HOME ============ -->
+  <section class="view" id="view-home">
+    <div class="win status-win">
+      <div class="status-top">
+        <div class="avatar" aria-hidden="true">🙋</div>
+        <div class="status-name">
+          <p class="status-title" id="stTitle">PRインターン</p>
+          <h1><span id="stName">あなた</span> <small>Lv.<b id="stLv">1</b></small></h1>
+          <div class="bar"><span id="stXpFill"></span></div>
+          <p class="bar-text">PRパワー <b id="stXp">0</b> <span class="muted">／ 次のLvまで <span id="stNext">0</span></span></p>
+        </div>
+      </div>
+      <div class="status-grid">
+        <div class="stat-box"><p>🌏 世の中に届いた人数</p><b id="stReach">0人</b></div>
+        <div class="stat-box"><p>📰 掲載記事</p><b id="stClips">0本</b></div>
+        <div class="stat-box"><p>🤝 リレーション</p><b id="stBonds">0人</b></div>
+      </div>
+    </div>
+
+    <div class="home-cols">
+      <div class="win skill-win">
+        <h2 class="win-title">ステータス</h2>
+        <div class="radar-wrap" id="radar"></div>
+        <ul class="skill-list" id="skillList"></ul>
+      </div>
+
+      <div class="home-menu">
+        <button class="menu-card next-case" type="button" id="nextCaseBtn">
+          <span class="menu-icon" id="nextCaseIcon">📋</span>
+          <span class="menu-body">
+            <span class="menu-label" id="nextCaseLabel">次の案件</span>
+            <strong id="nextCaseTitle">案件ボードへ</strong>
+            <span class="muted small" id="nextCaseClient"></span>
+          </span>
+          <span class="menu-arrow">▶</span>
+        </button>
+        <button class="menu-card" type="button" data-go="board"><span class="menu-icon">📋</span><span class="menu-body"><strong>案件ボード</strong><span class="muted small">ストーリー・リプレイ</span></span><span class="menu-arrow">▶</span></button>
+        <button class="menu-card" type="button" data-go="relations"><span class="menu-icon">🤝</span><span class="menu-body"><strong>記者リレーション</strong><span class="muted small" id="relMeta">記者と交流して信頼を深める</span></span><span class="menu-arrow">▶</span></button>
+        <button class="menu-card" type="button" data-go="scrap"><span class="menu-icon">📰</span><span class="menu-body"><strong>スクラップブック</strong><span class="muted small">世の中に出た記事</span></span><span class="menu-arrow">▶</span></button>
+        <button class="menu-card" type="button" data-go="notes"><span class="menu-icon">📒</span><span class="menu-body"><strong>PR手帖</strong><span class="muted small" id="notesMeta">学んだことの復習</span></span><span class="menu-arrow">▶</span></button>
+        <button class="menu-card slim" type="button" data-go="settings"><span class="menu-icon">⚙️</span><span class="menu-body"><strong>設定</strong><span class="muted small">名前・AI添削・データ</span></span><span class="menu-arrow">▶</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BOARD ============ -->
+  <section class="view" id="view-board">
+    <button class="back" type="button" data-go="home">◀ もどる</button>
+    <h1 class="view-title">📋 案件ボード</h1>
+    <p class="lead">案件をクリアすると、次の章が解放されます。クリア済みの案件はリプレイして最高評価を狙えます。</p>
+    <div class="case-list" id="caseList"></div>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section class="view" id="view-play">
+    <div class="play-head">
+      <button class="back" type="button" id="quitCase">◀ 中断</button>
+      <p class="play-title" id="playTitle"></p>
+      <p class="play-step" id="playStep"></p>
+    </div>
+    <div class="progress"><span id="playProgress"></span></div>
+    <div id="playArea"></div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section class="view" id="view-result">
+    <div id="resultArea"></div>
+  </section>
+
+  <!-- ============ RELATIONS ============ -->
+  <section class="view" id="view-relations">
+    <button class="back" type="button" data-go="home">◀ もどる</button>
+    <h1 class="view-title">🤝 記者リレーション</h1>
+    <p class="lead">記者をタップすると、プロフィールや“本音”が見られます。🎟️アポを使って交流すると信頼が深まり、掲載されやすくなります。<br><span class="muted small">🎟️アポは案件をクリアするともらえます。</span></p>
+    <div class="win map-win"><div id="relMap"></div></div>
+    <div class="reporter-list" id="reporterList"></div>
+  </section>
+
+  <!-- ============ EVENT ============ -->
+  <section class="view" id="view-event">
+    <button class="back" type="button" data-go="relations">◀ もどる</button>
+    <div id="eventArea"></div>
+  </section>
+
+  <!-- ============ SCRAP ============ -->
+  <section class="view" id="view-scrap">
+    <button class="back" type="button" data-go="home">◀ もどる</button>
+    <h1 class="view-title">📰 スクラップブック</h1>
+    <p class="lead">あなたの仕事で世の中に出た記事たち。</p>
+    <div class="clip-list" id="clipList"></div>
+  </section>
+
+  <!-- ============ NOTES ============ -->
+  <section class="view" id="view-notes">
+    <button class="back" type="button" data-go="home">◀ もどる</button>
+    <h1 class="view-title">📒 PR手帖</h1>
+    <p class="lead">案件で学んだPRの知識。ステップをクリアすると追加されます。</p>
+    <div id="notesList"></div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section class="view" id="view-settings">
+    <button class="back" type="button" data-go="home">◀ もどる</button>
+    <h1 class="view-title">⚙️ 設定</h1>
+
+    <div class="win set-win">
+      <h2 class="win-title">名前</h2>
+      <div class="row">
+        <input type="text" id="setName" maxlength="10" autocomplete="off">
+        <button class="btn" type="button" id="setNameSave">変更</button>
+      </div>
+    </div>
+
+    <div class="win set-win">
+      <h2 class="win-title">🤖 記者AIの添削（任意）</h2>
+      <p class="small">「自分で書いてみる」ステップで、書いたタイトルとリード文を“記者AI”が記者目線で添削します。Claude APIキー（自分のもの）を使い、ブラウザから直接送信します。キーはこの端末にだけ保存されます。</p>
+      <p class="small muted" id="keyStatus"></p>
+      <div class="row">
+        <input type="password" id="apiKey" placeholder="sk-ant-..." autocomplete="off">
+        <button class="btn" type="button" id="keySave">保存</button>
+      </div>
+      <button class="link-btn" type="button" id="keyDelete" hidden>キーを削除</button>
+    </div>
+
+    <div class="win set-win">
+      <h2 class="win-title">データ</h2>
+      <p class="small">進行状況・記者との関係・記事はこの端末のブラウザに保存されています。</p>
+      <button class="btn btn-danger" type="button" id="resetBtn">データをリセット</button>
+    </div>
+  </section>
+
+  <!-- ============ ENDING ============ -->
+  <section class="view" id="view-ending">
+    <div id="endingArea"></div>
+  </section>
+</main>
+
+<!-- 記者プロフィール -->
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-panel win" role="dialog" aria-modal="true">
+    <button class="sheet-close" type="button" data-close aria-label="閉じる">×</button>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<div class="fx" id="fx" aria-live="polite"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
