@@ -310,7 +310,7 @@ function startCase(id) {
 }
 
 $("quitCase").addEventListener("click", () => {
-  if (confirm("案件を中断しますか？（この案件の進行はリセットされます）")) { clearInterval(typeTimer); play = null; go("home"); }
+  askConfirm("案件を中断しますか？<br><span class=\"muted small\">この案件の進行はリセットされます。</span>", "中断する", () => { clearInterval(typeTimer); play = null; go("home"); });
 });
 
 function renderStep() {
@@ -885,6 +885,15 @@ function openSheet(id) {
     if (currentView === "relations") renderRelations();
   });
 }
+// 確認ダイアログ（ブラウザの confirm は埋め込み表示で使えないことがあるため自前で出す）
+function askConfirm(html, yesLabel, onYes) {
+  $("sheetBody").innerHTML = `<p class="confirm-text">${html}</p>
+    <button type="button" class="btn btn-gold full" id="cfYes">${esc(yesLabel)}</button>
+    <button type="button" class="btn full" data-close>キャンセル</button>`;
+  $("sheet").classList.add("open");
+  $("sheet").setAttribute("aria-hidden", "false");
+  $("cfYes").addEventListener("click", () => { closeSheet(); onYes(); });
+}
 function closeSheet() {
   $("sheet").classList.remove("open");
   $("sheet").setAttribute("aria-hidden", "true");
@@ -979,11 +988,12 @@ $("keyDelete").addEventListener("click", () => {
   renderSettings();
 });
 $("resetBtn").addEventListener("click", () => {
-  if (!confirm("すべての進行状況・記者との関係・記事が消えます。本当にリセットしますか？")) return;
-  state = freshState();
-  saveState();
-  $("nameInput").value = "";
-  go("title");
+  askConfirm("すべての進行状況・記者との関係・記事が消えます。<br>本当にリセットしますか？", "リセットする", () => {
+    state = freshState();
+    saveState();
+    $("nameInput").value = "";
+    go("title");
+  });
 });
 
 // ============ Claude API（任意） ============
